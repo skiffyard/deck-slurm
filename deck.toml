@@ -1,0 +1,28 @@
+[package]
+name = "@skiffyard/slurm"
+version = "0.1.0"
+description = "Slurm through its commands, on the login node or over ssh: job specs, submit, status, wait, cancel, workspaces and the round trip"
+license = "LGPL-3.0-only"
+authors = ["mplx <mplx@jennifer-lang.dev>"]
+# The deck runs the Slurm commands (`sbatch`, `squeue`, `sacct`, `scontrol`,
+# `scancel`) on this machine, or the system OpenSSH client through
+# @deckyard/ssh, so it needs `exec`. No `net`: OpenSSH makes every
+# connection. No `sql`. It also writes the stdin and output files of a local
+# command to a private temporary directory through the `fs` library, which is
+# not a capability.
+capabilities = ["exec"]
+keywords = ["slurm", "hpc", "cluster", "sbatch", "squeue", "sacct", "batch", "ssh"]
+
+[package.urls]
+deck = "https://raw.githubusercontent.com/skiffyard/deck-slurm/main/deck.toml"
+homepage = "https://github.com/skiffyard/deck-slurm"
+manual = "https://skiffyard.github.io/deck-slurm/"
+
+# Only the default binary: `jennifer-tiny` has no `exec` capability.
+[engines]
+jennifer = ">=0.31.0"
+
+# Remote clusters are reached through the ssh deck: its quoting, deadlines,
+# ControlMaster sessions and workspaces.
+[decks]
+"@deckyard/ssh" = "^0.1.0"
