@@ -1,6 +1,6 @@
 [package]
 name = "@skiffyard/slurm"
-version = "0.1.0"
+version = "0.1.1"
 description = "Slurm through its commands, on the login node or over ssh: job specs, submit, status, wait, cancel, workspaces and the round trip"
 license = "LGPL-3.0-only"
 authors = ["mplx <mplx@jennifer-lang.dev>"]
