@@ -663,16 +663,27 @@ func closeAndRelease(m as ssh.Master, latch as os.Process) as null {
 }
 
 /**
+ * How long a shielded undo step may take: the cluster's command deadline and
+ * five seconds, at most `UNDO_WAIT_MS`, rounded up to whole seconds, since a
+ * POSIX `sleep` takes no fraction.
+ *
+ * @param c {Cluster} the cluster
+ * @return {int} the seconds
+ */
+func latchSeconds(c as Cluster) as int {
+    def ms as int init math.min(commandTimeout($c), UNDO_WAIT_MS - 5000) + 5000;
+    return ($ms + 999) // 1000;
+}
+
+/**
  * The latch of a shielded undo step: a `sleep` as long as the step may
- * take (the cluster's command deadline and five seconds, at most
- * `UNDO_WAIT_MS`), which the step kills when it is done.
+ * take (`latchSeconds`), which the step kills when it is done.
  *
  * @param c {Cluster} the cluster
  * @return {os.Process} the running `sleep`
  */
 func latchFor(c as Cluster) {
-    def ms as int init math.min(commandTimeout($c), UNDO_WAIT_MS - 5000) + 5000;
-    return os.spawn(["sleep", convert.toString(($ms + 999) / 1000)]);
+    return os.spawn(["sleep", convert.toString(latchSeconds($c))]);
 }
 
 /**

@@ -499,6 +499,13 @@ func testRoundTripOverSshUsesTheCallersMaster() {
 
 # --- staying inside the workspace, the cancelled round trip ------------------
 
+func testTheLatchWaitsWholeSeconds() {
+    testing.assertEqual(latchSeconds(Cluster{timeoutMs: 60000}), 65);
+    testing.assertEqual(latchSeconds(Cluster{timeoutMs: 60001}), 66);
+    testing.assertEqual(latchSeconds(Cluster{timeoutMs: 1}), 6);
+    testing.assertEqual(latchSeconds(Cluster{timeoutMs: 900000}), 300);
+}
+
 func testFetchRefusesGlobsThatMatchDots() {
     def d as string init fakeDir();
     defer fs.removeAll($d);
